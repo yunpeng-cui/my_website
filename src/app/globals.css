@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #16150f;
+  --muted: #6b675e;
+  --rule: #e6e2d9;
+  --accent: #1f5f4e;
+  --card: #ffffff;
+  /* Sampled from the logo files. Contrast vs white: BCG 5.48, Harvard 7.48. */
+  --brand-bcg: #0c7854;
+  --brand-harvard: #a51c30;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #14130f;
+  --foreground: #ebe7de;
+  --muted: #9b958a;
+  --rule: #2e2b26;
+  --accent: #7cc3a8;
+  --card: #1b1a16;
+  /* Lightened for dark: the light values only reach 3.39 and 2.49 here,
+     below the 4.5 AA threshold. These reach 5.29 and 4.84. */
+  --brand-bcg: #1f9b6e;
+  --brand-harvard: #dd5266;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- brand names in prose ---------- */
+.brand-bcg {
+  color: var(--brand-bcg);
+}
+
+.brand-harvard {
+  color: var(--brand-harvard);
+}
+
+/* ---------- page frame ---------- */
+/* Full-bleed rather than a centred column. From 1060px up, the left padding
+   also has to clear the fixed section rail, which occupies 32px to ~120px. */
+.page {
+  width: 100%;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1060px) {
+  .page {
+    padding-left: 9.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page {
+    padding-left: 10.5rem;
+    padding-right: 5rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .page {
+    padding-left: 12rem;
+    padding-right: 7rem;
+  }
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2.25rem;
+}
+
+.masthead__name {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* Two names stacked in a one-line window; the track slides between them. */
+.name-swap {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.35em;
+  vertical-align: bottom;
+}
+
+.name-swap__track {
+  display: flex;
+  flex-direction: column;
+  animation: name-swap 7s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+.name-swap__track > span {
+  height: 1.35em;
+  line-height: 1.35em;
+  /* The window is as wide as the longer name, so the shorter one ("Jeff")
+     would otherwise sit flush left with a gap before the surname. */
+  text-align: center;
+}
+
+@keyframes name-swap {
+  0%, 44%   { transform: translateY(0); }
+  50%, 94%  { transform: translateY(-1.35em); }
+  100%      { transform: translateY(0); }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* light mode offers the moon, dark mode offers the sun */
+.theme-toggle__sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+
+/* ---------- entrance ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ---------- logo marquee ---------- */
+.logo-banner {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 34s linear infinite;
+}
+
+.logo-banner:hover .logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 4.25rem;
+  padding-right: 4.25rem;
+}
+
+.logo-mark {
+  /* Fixed height + a max-width wide enough that NO mark gets capped, otherwise
+     a wide one silently renders shorter than the rest. Widest is BCG at 4.76:1,
+     which needs 219px at 46px tall. */
+  height: 46px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+/* Most of these marks ship with a baked-in white background, which reads as a
+   stray pale rectangle on a dark page. In dark mode we put them on a deliberate
+   light chip instead. content-box keeps the image itself at a uniform 46px. */
+:root[data-theme="dark"] .logo-mark,
+:root[data-theme="dark"] .tl-logo {
+  background: #f4f2ec;
+  border-radius: 6px;
+  box-sizing: content-box;
+}
+
+:root[data-theme="dark"] .logo-mark {
+  padding: 6px 9px;
+}
+
+:root[data-theme="dark"] .tl-logo {
+  padding: 4px;
+}
+
+/* ---------- left scroll rail ---------- */
+.section-rail {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: none;
+  align-items: stretch;
+  gap: 0.9rem;
+}
+
+/* only where there is real margin beside the 896px content column */
+@media (min-width: 1060px) {
+  .section-rail {
+    display: flex;
+  }
+}
+
+.section-rail__track {
+  position: relative;
+  width: 1px;
+  flex: none;
+  background: var(--rule);
+}
+
+.section-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top center;
+  transition: transform 0.12s linear;
+}
+
+.section-rail__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.section-rail__link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.section-rail__tick {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: var(--muted);
+  opacity: 0.5;
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.28s ease, opacity 0.28s ease;
+}
+
+.section-rail__label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.55;
+  transition: color 0.28s ease, opacity 0.28s ease;
+}
+
+.section-rail__link:hover .section-rail__tick,
+.section-rail__link:focus-visible .section-rail__tick {
+  opacity: 1;
+  width: 18px;
+}
+
+.section-rail__link:hover .section-rail__label,
+.section-rail__link:focus-visible .section-rail__label {
+  opacity: 1;
+}
+
+.section-rail__link[aria-current="true"] .section-rail__tick {
+  width: 22px;
+  background: var(--accent);
+  opacity: 1;
+}
+
+.section-rail__link[aria-current="true"] .section-rail__label {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* ---------- left-rail timeline ---------- */
+.rail {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.rail-item {
+  position: relative;
+  padding-bottom: 2.25rem;
+}
+
+.rail-item:last-child {
+  padding-bottom: 0;
+}
+
+.rail-item::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.55rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--background);
+  border: 1px solid var(--muted);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.rail-item:hover::before,
+.rail-item:focus-within::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* description: collapsed by default, revealed on hover or keyboard focus */
+.rail-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.24s ease;
+}
+
+.rail-reveal > * {
+  overflow: hidden;
+}
+
+.rail-item:hover .rail-reveal,
+.rail-item:focus-within .rail-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Touch devices have no hover, so never hide the text there. */
+@media (hover: none) {
+  .rail-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .logo-track { animation: none; }
+  .name-swap__track { animation: none; }
+  .rail-reveal { transition: none; }
+  .section-rail__fill,
+  .section-rail__tick,
+  .section-rail__label { transition: none; }
+}
