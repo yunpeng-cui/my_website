@@ -5,16 +5,17 @@ export function Footer() {
 
   return (
     <footer className="border-t border-rule py-10">
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-        {profile.location}
+      <p className="text-xs leading-relaxed text-muted">
+        © {year} {profile.fullName}. All rights reserved.
       </p>
 
-      <p className="mt-4 text-xs leading-relaxed text-muted">
-        © {year} {profile.fullName}. Designed and developed by {profile.fullName}. All
-        Rights Reserved.
+      {/* No width cap, so it collapses to one line on wide screens and wraps
+          on its own when the viewport is narrower. */}
+      <p className="mt-2 text-[11px] leading-relaxed text-balance text-muted/80">
+        {profile.colophon.text}
       </p>
 
-      <p className="mt-2 font-mono text-[11px] text-muted/80">{profile.colophon.text}</p>
+      <p className="mt-1.5 text-[11px] text-muted/80">{profile.colophon.thanks}</p>
     </footer>
   );
 }

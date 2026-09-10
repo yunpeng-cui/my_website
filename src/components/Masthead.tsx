@@ -1,4 +1,6 @@
+import { profile } from "@/content/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { LinkedInIcon } from "@/components/icons";
 
 export function Masthead() {
   return (
@@ -13,7 +15,20 @@ export function Masthead() {
         <span>Cui</span>
       </p>
 
-      <ThemeToggle />
+      <div className="flex items-center gap-2">
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="icon-button"
+          aria-label="LinkedIn profile"
+          title="LinkedIn"
+        >
+          <LinkedInIcon />
+        </a>
+
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

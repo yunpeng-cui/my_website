@@ -9,12 +9,31 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: profile.tagline,
-  description: profile.statement,
+  // Absolute base, so og:image resolves for crawlers rather than pointing at localhost.
+  metadataBase: new URL(profile.siteUrl),
+  // Browser tab and search-result heading.
+  title: profile.fullName,
+  description: profile.description,
   openGraph: {
-    title: profile.tagline,
-    description: profile.statement,
+    title: profile.fullName,
+    description: profile.description,
+    url: "/",
+    siteName: profile.fullName,
     type: "website",
+    images: [
+      {
+        url: "/images/avatar.jpg",
+        width: 800,
+        height: 800,
+        alt: `Illustrated avatar of ${profile.name}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: profile.fullName,
+    description: profile.description,
+    images: ["/images/avatar.jpg"],
   },
 };
 

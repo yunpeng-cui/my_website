@@ -6,10 +6,9 @@ export function Skills() {
     <Section id="skills">
       {/* Label in a fixed left column so all three rows share one alignment
           axis, items as chips so they wrap into even rows instead of a ragged
-          run-on line. The chip column is capped so wide screens get balanced
-          two-line blocks rather than a long line with one orphan under it.
-          Measured: at 42rem the groups wrap 4, 8+3 and 4+2. Widening toward
-          46rem starts stranding a single chip on its own line. */}
+          run-on line. No width cap: the chips use whatever room the viewport
+          gives, collapsing to a single row per group on wide screens and
+          wrapping on their own when it narrows. */}
       <dl className="divide-y divide-rule">
         {skills.map((group, i) => (
           <div
@@ -22,7 +21,7 @@ export function Skills() {
               {group.label}
             </dt>
 
-            <dd className="flex max-w-[42rem] flex-wrap gap-x-2 gap-y-2">
+            <dd className="flex flex-wrap gap-x-2 gap-y-2">
               {group.items.map((item) => (
                 <span
                   key={item}
