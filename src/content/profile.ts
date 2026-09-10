@@ -116,12 +116,11 @@ export const timeline: TimelineEvent[] = [
     kind: "work",
   },
   {
-    // TODO(jeff): start month inferred, correct if wrong.
     id: "harvard",
     org: "Harvard University",
     logo: "/images/logos/square/05-harvard.png",
     title: "S.M. in Data Science",
-    start: "2025-09",
+    start: "2026-09",
     end: "2027-05",
     kind: "education",
   },

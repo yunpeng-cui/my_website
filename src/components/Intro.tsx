@@ -17,7 +17,7 @@ export function Intro() {
         />
 
         <div>
-          <h1 className="font-display text-2xl leading-snug text-balance sm:text-[1.75rem] lg:text-[2.25rem]">
+          <h1 className="text-2xl leading-snug font-medium tracking-tight text-balance sm:text-[1.75rem] lg:text-[2.25rem]">
             {profile.tagline}
           </h1>
 

@@ -17,7 +17,7 @@ export function Contact() {
 
   return (
     <Section id="contact">
-      <p className="max-w-xl font-display text-2xl leading-snug sm:text-3xl">
+      <p className="max-w-xl text-2xl leading-snug font-medium tracking-tight sm:text-[1.75rem]">
         Always happy to talk about data science, AI, or other cool topics.
       </p>
 
