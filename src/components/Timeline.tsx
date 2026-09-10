@@ -8,10 +8,15 @@ function year(ym: string): string {
 
 function range(e: TimelineEvent): string {
   const from = year(e.start);
-  if (e.ongoing) return `${from} to now`;
-  if (!e.end) return from;
-  const to = year(e.end);
-  return from === to ? from : `${from} to ${to}`;
+  const span = e.ongoing
+    ? `${from} to Present`
+    : !e.end
+      ? from
+      : year(e.end) === from
+        ? from
+        : `${from} to ${year(e.end)}`;
+
+  return e.note ? `${span} (${e.note})` : span;
 }
 
 export function Timeline() {
@@ -21,7 +26,7 @@ export function Timeline() {
     <Section id="timeline">
       <ol className="rail">
         {ordered.map((event) => (
-          <li key={event.id} className="rail-item" tabIndex={0}>
+          <li key={event.id} className="rail-item">
             <p className="font-mono text-[11px] tracking-[0.08em] text-muted">
               {range(event)}
             </p>
@@ -38,14 +43,6 @@ export function Timeline() {
                 {event.title}
                 <span className="text-muted">, {event.org}</span>
               </h3>
-            </div>
-
-            <div className="rail-reveal">
-              <div>
-                <p className="mt-2.5 max-w-[70ch] text-sm leading-relaxed text-muted">
-                  {event.line}
-                </p>
-              </div>
             </div>
           </li>
         ))}

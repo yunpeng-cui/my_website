@@ -35,6 +35,7 @@ export const brandTerms = [
 export const sections = [
   { id: "about", nav: "About", label: "About" },
   { id: "timeline", nav: "Path", label: "Path" },
+  { id: "skills", nav: "Skills", label: "Skills" },
   { id: "contact", nav: "Contact", label: "Contact" },
 ] as const;
 
@@ -49,13 +50,13 @@ export type TimelineEvent = {
   end?: string;
   /** true for a role that is still current */
   ongoing?: boolean;
+  /** optional qualifier shown in parentheses after the dates */
+  note?: string;
   kind: "work" | "education";
-  line: string;
 };
 
 /**
- * Chronological. `line` is revealed on hover, so keep it conversational,
- * not resume prose.
+ * Chronological, oldest first. The page renders it newest first.
  * TODO(jeff): a few start months are inferred, see notes.
  */
 export const timeline: TimelineEvent[] = [
@@ -66,7 +67,6 @@ export const timeline: TimelineEvent[] = [
     title: "Graduated high school",
     start: "2013-06",
     kind: "education",
-    line: "I finished high school in Beijing, then left for Hong Kong for university.",
   },
   {
     id: "hkust",
@@ -76,18 +76,16 @@ export const timeline: TimelineEvent[] = [
     start: "2013-09",
     end: "2017-05",
     kind: "education",
-    line: "Four years in Hong Kong studying economics and finance, with a math minor on the side. Graduated with First Class Honors.",
   },
   {
     // TODO(jeff): start month inferred from a Dec 2018 completion, correct if wrong.
     id: "ucla",
     org: "UCLA Anderson",
     logo: "/images/logos/square/09-ucla.png",
-    title: "MS, Financial Engineering",
+    title: "Master in Financial Engineering",
     start: "2017-09",
     end: "2018-12",
     kind: "education",
-    line: "A year and a half in Los Angeles doing financial engineering. My thesis was a neural network for global investment strategies, which is where I started taking machine learning seriously.",
   },
   {
     id: "cornerstone",
@@ -97,7 +95,6 @@ export const timeline: TimelineEvent[] = [
     start: "2019-02",
     end: "2020-05",
     kind: "work",
-    line: "My first job out of school. I wrote code to make sense of trading data for litigation cases, at a scale I had not worked with before.",
   },
   {
     id: "fti",
@@ -107,7 +104,6 @@ export const timeline: TimelineEvent[] = [
     start: "2020-05",
     end: "2022-09",
     kind: "work",
-    line: "More finance, more modeling. Simulations and statistical work for companies in the middle of complicated transactions.",
   },
   {
     id: "bcg",
@@ -116,19 +112,56 @@ export const timeline: TimelineEvent[] = [
     title: "Senior Data Scientist",
     start: "2022-09",
     ongoing: true,
+    note: "educational leave",
     kind: "work",
-    line: "I moved into consulting and have been building pricing, planning and optimization systems since. These days I lead a small team of scientists and engineers.",
   },
   {
     // TODO(jeff): start month inferred, correct if wrong.
     id: "harvard",
     org: "Harvard University",
     logo: "/images/logos/square/05-harvard.png",
-    title: "MS, Data Science",
+    title: "S.M. in Data Science",
     start: "2025-09",
     end: "2027-05",
     kind: "education",
-    line: "Back in school for a master of science in data science, going deeper on the methods I had been using in practice.",
   },
 ];
 
+/**
+ * Grouped as on the resume. Everything here is evidenced by work in the
+ * timeline; see the notes for candidates that need confirming before adding.
+ */
+export const skills: { label: string; items: string[] }[] = [
+  {
+    label: "Programming",
+    items: ["Python", "SQL", "PySpark", "R"],
+  },
+  {
+    label: "Engineering",
+    items: [
+      "Snowflake",
+      "Databricks",
+      "Azure",
+      "AWS",
+      "Git",
+      "Docker",
+      // dbt is styled lowercase by its makers, so it stays that way on purpose.
+      "dbt",
+      "Airflow",
+      "MLOps",
+      "Tableau",
+      "Dash",
+    ],
+  },
+  {
+    label: "Analytics & ML",
+    items: [
+      "A/B Testing",
+      "Statistical Modeling",
+      "Simulation",
+      "XGBoost",
+      "Optimization (Gurobi, OR-Tools)",
+      "Agentic Applications",
+    ],
+  },
+];

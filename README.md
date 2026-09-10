@@ -33,6 +33,7 @@ npm run dev      # ← dev server at http://localhost:3000 (this is how you view
 npm run build    # compile + typecheck only, no server (the "will this deploy?" check)
 npm run start    # serve the production build
 npm run lint     # eslint
+npm run skills   # print the Skills block in resume format, to paste into the CV
 ```
 
 ## Layout
