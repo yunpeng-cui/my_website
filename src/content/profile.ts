@@ -12,11 +12,11 @@ export const profile = {
   emailPattern: "[first initial][last name]1@g.harvard.edu",
   /** Used for the page <title> description and OG tags, not shown on the page. */
   description:
-    "I’m interested in what we can learn from data and what we can build with it. Senior Data Scientist at Boston Consulting Group and a master’s student in Data Science at Harvard.",
+    "I’m interested in what we can learn from data and what we can build with it. Master’s student in Data Science at Harvard University, previously a Senior Data Scientist at Boston Consulting Group.",
   greeting: "Hi, I’m Yunpeng (Jeff). Welcome to my website!",
   about: [
     "I’m interested in what we can learn from data and what we can build with it. My background spans data science, machine learning, and AI engineering, and I enjoy problems that involve a little digging. That might mean testing an idea, understanding a market, or building a model that becomes part of someone’s everyday toolkit.",
-    "I’m a Senior Data Scientist at Boston Consulting Group (BCG) and a master’s student in Data Science at Harvard. My recent work brings together statistical modeling, experimentation, and AI with hands-on engineering to inform decisions and build useful applications.",
+    "I’m a master’s student in Data Science at Harvard University, and before that a Senior Data Scientist at Boston Consulting Group (BCG). My work brings together statistical modeling, experimentation, and AI with hands-on engineering to inform decisions and build useful applications.",
     "Take a look around and say hello. I’m always happy to talk through an interesting problem.",
   ],
   links: {
